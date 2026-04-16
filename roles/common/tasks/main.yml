@@ -1,0 +1,9 @@
+---
+- name: Install base packages
+  apt:
+    name:
+      - git
+      - curl
+      - wget
+    state: present
+    update_cache: yes

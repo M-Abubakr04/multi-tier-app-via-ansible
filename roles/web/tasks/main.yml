@@ -1,0 +1,39 @@
+---
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+
+- name: Start Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: Deploy frontend HTML
+  copy:
+    dest: /var/www/html/index.html
+    content: |
+      <!DOCTYPE html>
+      <html>
+      <head>
+      <title>Multi-Tier App</title>
+      <style>
+      body { font-family: Arial; text-align: center; }
+      h1 { color: green; }
+      </style>
+      </head>
+      <body>
+      <h1>🚀 Multi-Tier App Running</h1>
+      <button onclick="loadData()">Check Backend</button>
+      <p id="output"></p>
+
+      <script>
+      function loadData(){
+          fetch("http://localhost:5000")
+          .then(res => res.text())
+          .then(data => document.getElementById("output").innerHTML = data);
+      }
+      </script>
+      </body>
+      </html>
